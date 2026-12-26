@@ -1,0 +1,52 @@
+{
+  "name": "palsconti",
+  "productName": "PalSconti",
+  "version": "1.3.1",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "description": "Catalogo di giochi PC con i link per pagarli meno",
+  "author": "PalMath4213",
+  "main": "finestra.js",
+  "desktopName": "palsconti.desktop",
+  "scripts": {
+    "start": "electron .",
+    "web": "node server.js",
+    "test": "node --test prove/*.test.js",
+    "pacchetti": "electron-builder --linux AppImage --win portable --x64 --publish never"
+  },
+  "build": {
+    "appId": "io.github.palmath4213.palsconti",
+    "files": [
+      "finestra.js",
+      "negozio.js",
+      "barra.cjs",
+      "server.js",
+      "ui/**",
+      "icona.png",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "it",
+      "en-US"
+    ],
+    "directories": {
+      "output": "pacchetti"
+    },
+    "linux": {
+      "category": "Game",
+      "icon": "icona.png",
+      "artifactName": "PalSconti.AppImage"
+    },
+    "win": {
+      "icon": "icona.png"
+    },
+    "portable": {
+      "artifactName": "PalSconti.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

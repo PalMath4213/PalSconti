@@ -1,0 +1,12 @@
+{
+  "nome": "PalSconti",
+  "tipo": "app",
+  "breve": "Trova dove i giochi PC costano meno",
+  "descrizione": "Un catalogo di oltre 175.000 giochi PC. Per ognuno confronta Steam, altri negozi e i rivenditori Eneba ed Eldorado, e mostra il prezzo più basso.\n\nMetti in lista i giochi che vuoi, guarda i regali di Epic Games e cerca buoni con Google AI. I negozi si aprono dentro l'app.\n\nI prezzi con ~ sono stimati: controlla quello finale nel negozio.",
+  "logo": "logo.png",
+  "immagini": ["1.png", "2.png"],
+  "pacchetti": [
+    { "sistema": "linux", "forma": "appimage", "file": "PalSconti.AppImage" },
+    { "sistema": "windows", "forma": "exe", "file": "PalSconti.exe" }
+  ]
+}

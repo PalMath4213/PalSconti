@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PalSconti</title>
+<link rel="icon" href="icona.png">
+<link rel="stylesheet" href="stile.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="testata">
+  <h1>PalSconti</h1>
+  <form id="ricerca" role="search">
+    <input id="q" type="search" placeholder="Cerca un gioco" aria-label="Cerca un gioco" autocomplete="off" maxlength="100">
+  </form>
+  <nav aria-label="Sezioni">
+    <button data-vista="catalogo" aria-current="page">Catalogo</button>
+    <button data-vista="gratis">Gratis</button>
+    <button data-vista="lista">La mia lista <span id="conta">0</span></button>
+  </nav>
+</header>
+
+<main>
+  <section id="catalogo">
+    <div class="filtri">
+      <label>Genere <select id="tag"><option value="">Tutti</option></select></label>
+      <label>Prezzo su Steam <select id="max">
+        <option value="">Qualsiasi</option><option value="5">Fino a 5 €</option><option value="10">Fino a 10 €</option>
+        <option value="20">Fino a 20 €</option><option value="30">Fino a 30 €</option><option value="40">Fino a 40 €</option>
+      </select></label>
+      <label>Ordine <select id="ordine">
+        <option value="">Consigliati</option><option value="voti">Più apprezzati</option><option value="nuovi">Più recenti</option>
+        <option value="prezzo">Prezzo più basso</option><option value="nome">Nome</option>
+      </select></label>
+      <label class="spunta"><input type="checkbox" id="sconti"> Solo scontati</label>
+      <p id="totale" role="status"></p>
+    </div>
+    <div class="griglia" id="griglia"></div>
+    <div id="fondo"></div>
+  </section>
+
+  <section id="gratis" hidden>
+    <h2>Gratis su Epic Games</h2>
+    <p class="nota">Riscattati entro la scadenza, restano tuoi per sempre.</p>
+    <div id="elenco-gratis" class="gratis"></div>
+  </section>
+
+  <section id="lista" hidden>
+    <h2>La mia lista</h2>
+    <div class="due">
+      <div id="righe"></div>
+      <aside id="conto" hidden>
+        <p>Totale ai prezzi migliori</p>
+        <p class="cartellino grande" id="somma"></p>
+        <p id="risparmio"></p>
+        <p id="stato-lista" class="nota" role="status"></p>
+        <button class="primo" id="copia">Copia i link</button>
+        <button id="ai-lista">Cerca buoni con l’AI</button>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<dialog id="scheda" aria-labelledby="scheda-nome"></dialog>
+
+<div id="messaggio" role="status"></div>
+</body>
+</html>

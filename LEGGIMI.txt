@@ -1,0 +1,23 @@
+PalSconti - catalogo di giochi PC con i link per pagarli meno
+Per ogni gioco sceglie il prezzo più basso tra tutti i negozi, non solo Steam.
+
+Per usarla: PalSconti.exe (Windows) o PalSconti.AppImage (Linux). Non si installa.
+
+I negozi si aprono dentro l'app: "Torna a PalSconti" li chiude, "Apri nel browser"
+li passa al browser. Gli accessi fatti lì restano salvati nell'app.
+G2A e Kinguin rifiutano la finestra interna, quindi si aprono nel browser.
+
+Da dove arrivano i dati
+- Catalogo e prezzi in euro: Steam
+- Altri negozi autorizzati: CheapShark. Sono prezzi USA, quindi quelli italiani
+  sono stimati e segnati con "circa".
+- Rivenditori di chiavi: Eldorado ed Eneba. G2A, Kinguin, Instant Gaming e simili
+  non lasciano leggere i prezzi: nella scheda c'è il link alla loro ricerca.
+- Giochi gratis: Epic Games
+- Buoni: il tasto AI apre Google AI dentro l'app, con la domanda già scritta.
+
+Per modificarla
+  npm install          la prima volta
+  npm test             prove automatiche
+  npm start            apre l'app dai sorgenti
+  npm run pacchetti    ricrea .exe e .AppImage nella cartella "pacchetti"
