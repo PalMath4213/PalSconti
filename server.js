@@ -227,6 +227,22 @@ const eneba = gioco => conMemoria('eneba' + gioco.id, 30 * MINUTO, () => {
 const RICERCHE = [['G2A', 'https://www.g2a.com/search?query='], ['Kinguin', 'https://www.kinguin.net/listing?phrase='], ['Instant Gaming', 'https://www.instant-gaming.com/it/ricerca/?q='],
   ['Gamivo', 'https://www.gamivo.com/search/'], ['K4G', 'https://k4g.com/store?q='], ['Driffle', 'https://driffle.com/store?q='], ['Loaded (CDKeys)', 'https://www.loaded.com/catalogsearch/result/?q=']];
 
+// ---------- account Steam ----------
+export const idSteam = url => url.match(/^https:\/\/store\.steampowered\.com\/app\/(\d+)(?:[/?#]|$)/)?.[1] || null;
+// Nome dell'account scritto da Steam nelle sue pagine, null se non si è collegati.
+export function leggiAccount(html) {
+  const t = html.match(/data-userinfo="([^"]*)"/)?.[1];
+  if (!t) return null;
+  try {
+    const d = JSON.parse(t.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
+    return d.logged_in ? String(d.account_name || 'collegato') : null;
+  } catch { return null; }
+}
+export function leggiPosseduti(d) {
+  if (!Array.isArray(d?.rgOwnedApps)) throw new Error('Steam non ha dato i giochi');
+  return [...new Set(d.rgOwnedApps.filter(n => Number.isSafeInteger(n) && n > 0))];
+}
+
 // ---------- prezzo migliore per una pagina di catalogo ----------
 async function migliori(giochi) {
   const daCercare = giochi.filter(g => !g.gratis);

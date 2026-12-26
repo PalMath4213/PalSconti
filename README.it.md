@@ -12,6 +12,8 @@ Un catalogo di oltre 175.000 giochi PC che ti dice dove ognuno costa meno. Per L
 - **La tua lista**: scegli i giochi che vuoi e vedi il prezzo migliore di ognuno.
 - **Gratis su Epic Games**: i regali di adesso e i prossimi.
 - **Cerca buoni con l'AI**: apre Google AI dentro l'app con la domanda già scritta.
+- **Account Steam, se vuoi**: accedi sulla pagina di Steam e i giochi che hai già vengono segnati, o nascosti.
+- **Gli sconti di Steam si aprono nell'app di Steam**, se è installata.
 - **I negozi si aprono dentro l'app**, e un tasto passa la pagina al tuo browser.
 
 ## Scaricare
@@ -47,7 +49,8 @@ chmod +x PalSconti.AppImage
 
 ## I tuoi dati
 
-Non c'è nessun account PalSconti. La lista e gli accessi che fai nei negozi restano sul tuo computer.
+Non c'è nessun account PalSconti. La lista, gli accessi che fai nei negozi e l'elenco dei tuoi giochi Steam
+restano sul tuo computer. PalSconti non vede mai la tua password di Steam.
 
 ## Licenza
 

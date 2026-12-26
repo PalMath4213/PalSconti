@@ -1,7 +1,7 @@
 {
   "name": "palsconti",
   "productName": "PalSconti",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "private": true,
   "license": "GPL-3.0-only",
   "type": "module",
@@ -20,6 +20,8 @@
     "files": [
       "finestra.js",
       "negozio.js",
+      "steam.js",
+      "app.cjs",
       "barra.cjs",
       "server.js",
       "ui/**",

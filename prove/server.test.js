@@ -4,7 +4,7 @@ import http from 'node:http';
 import { mkdtemp, readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { avvia, calcolaOfferte, leggiEldorado, leggiEneba, leggiGratis, leggiIdRisultati, normale, semplifica, sempreGratis } from '../server.js';
+import { avvia, calcolaOfferte, idSteam, leggiAccount, leggiPosseduti, leggiEldorado, leggiEneba, leggiGratis, leggiIdRisultati, normale, semplifica, sempreGratis } from '../server.js';
 
 test('risultati di ricerca: salta le raccolte e i doppioni', () => {
   const r = id => `<a href="x" data-ds-appid="${id}" class="search_result_row x">`;
@@ -77,4 +77,15 @@ test('Eneba: scarta console, altre edizioni, altri paesi ed esauriti', () => {
     + '<a title="Elden Ring Steam Key GLOBAL" href="/it/z"></a> 5,00 € Esaurito';
   assert.equal(leggiEneba(html, 'ELDEN RING').prezzo, 2993);
   assert.equal(leggiEneba(html, 'Hades'), null);
+});
+
+test('account Steam: nome, giochi e link da aprire nell\'app', () => {
+  assert.equal(leggiAccount('<div data-userinfo="{&quot;logged_in&quot;:true,&quot;account_name&quot;:&quot;leo&amp;co&quot;}">'), 'leo&co');
+  assert.equal(leggiAccount('<div data-userinfo="{&quot;logged_in&quot;:false}">'), null);
+  assert.equal(leggiAccount('niente'), null);
+  assert.deepEqual(leggiPosseduti({ rgOwnedApps: [10, 20, 10, 'x'] }), [10, 20]);
+  assert.throws(() => leggiPosseduti({}));
+  assert.equal(idSteam('https://store.steampowered.com/app/1174180/'), '1174180');
+  assert.equal(idSteam('https://store.steampowered.com/login/'), null);
+  assert.equal(idSteam('https://evil.example/https://store.steampowered.com/app/1/'), null);
 });

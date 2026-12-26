@@ -18,6 +18,7 @@
     <button data-vista="catalogo" aria-current="page">Catalogo</button>
     <button data-vista="gratis">Gratis</button>
     <button data-vista="lista">La mia lista <span id="conta">0</span></button>
+    <button id="tasto-steam" hidden>Accedi a Steam</button>
   </nav>
 </header>
 
@@ -34,6 +35,7 @@
         <option value="prezzo">Prezzo più basso</option><option value="nome">Nome</option>
       </select></label>
       <label class="spunta"><input type="checkbox" id="sconti"> Solo scontati</label>
+      <label class="spunta" id="filtro-miei" hidden><input type="checkbox" id="nascondi"> Nascondi quelli che ho</label>
       <p id="totale" role="status"></p>
     </div>
     <div class="griglia" id="griglia"></div>
@@ -64,6 +66,7 @@
 
 <dialog id="scheda" aria-labelledby="scheda-nome"></dialog>
 
+<dialog id="account" aria-labelledby="account-nome"></dialog>
 <div id="messaggio" role="status"></div>
 </body>
 </html>

@@ -7,6 +7,9 @@ I negozi si aprono dentro l'app: "Torna a PalSconti" li chiude, "Apri nel browse
 li passa al browser. Gli accessi fatti lì restano salvati nell'app.
 G2A e Kinguin rifiutano la finestra interna, quindi si aprono nel browser.
 
+"Accedi a Steam" segna i giochi che hai già: l'accesso si fa sulla pagina di Steam.
+Se Steam è installato, i suoi link si aprono nell'app di Steam.
+
 Da dove arrivano i dati
 - Catalogo e prezzi in euro: Steam
 - Altri negozi autorizzati: CheapShark. Sono prezzi USA, quindi quelli italiani

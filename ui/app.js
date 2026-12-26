@@ -59,6 +59,54 @@ function tastoLista(g, classe) {
   segna(b); return b;
 }
 
+// ---------- account Steam ----------
+let steam = null, miei = new Set();
+const segnoMio = id => el('span', { class: 'mio', 'data-mio': id, hidden: !miei.has(id) }, 'Ce l’hai');
+function mostraSteam(dati) {
+  steam = dati; miei = new Set(dati?.giochi);
+  $('#tasto-steam').textContent = dati ? 'Steam: ' + dati.nome : 'Accedi a Steam';
+  $('#filtro-miei').hidden = !dati;
+  if (!dati) $('#nascondi').checked = false;
+  nascondiMiei();
+  for (const s of document.querySelectorAll('[data-mio]')) s.hidden = !miei.has(Number(s.dataset.mio));
+}
+function nascondiMiei() {
+  $('#griglia').classList.toggle('senza-miei', $('#nascondi').checked);
+  for (const c of document.querySelectorAll('[data-carta]')) c.classList.toggle('posseduta', miei.has(Number(c.dataset.carta)));
+}
+$('#nascondi').onchange = nascondiMiei;
+async function accediSteam() {
+  const b = $('#tasto-steam');
+  b.disabled = true;
+  try { const d = await window.steam.chiedi('accedi'); if (d) mostraSteam(d); } catch { avvisa('Steam non risponde. Riprova.'); }
+  b.disabled = false;
+}
+function apriAccount() {
+  const d = $('#account'), stato = el('p', { class: 'nota', role: 'status' });
+  const quanti = el('p', {});
+  const scrivi = () => { quanti.textContent = `Steam segna come tuoi ${steam.giochi.length.toLocaleString('it-IT')} tra giochi e contenuti aggiuntivi. Nel catalogo hanno la scritta “Ce l’hai”.`; };
+  scrivi();
+  const aggiorna = el('button', { class: 'primo', onclick: async () => {
+    aggiorna.disabled = true; stato.textContent = 'Leggo i tuoi giochi…';
+    try {
+      const r = await window.steam.chiedi('aggiorna');
+      if (r.valido) { mostraSteam(r.dati); scrivi(); stato.textContent = 'Aggiornato.'; }
+      else { d.close(); await accediSteam(); }
+    } catch { stato.textContent = 'Steam non risponde. Riprova.'; }
+    aggiorna.disabled = false;
+  } }, 'Aggiorna i miei giochi');
+  d.replaceChildren(el('button', { class: 'chiudi', 'aria-label': 'Chiudi', onclick: () => d.close() }, '×'),
+    el('div', { class: 'dentro' }, el('h2', { id: 'account-nome' }, steam.nome), quanti, stato,
+      el('div', { class: 'azioni' }, aggiorna, el('button', { onclick: async () => { await window.steam.chiedi('esci'); d.close(); mostraSteam(null); avvisa('Account Steam scollegato'); } }, 'Esci da Steam'))));
+  d.showModal();
+}
+if (window.steam) {
+  $('#tasto-steam').hidden = false;
+  $('#tasto-steam').onclick = () => steam ? apriAccount() : accediSteam();
+  window.steam.cambiato(d => { mostraSteam(d); avvisa('Collegato a Steam come ' + d.nome); });
+  window.steam.chiedi('stato').then(mostraSteam);
+}
+
 // ---------- catalogo ----------
 function cartellino(g, o) {
   if (o) return el('span', { class: 'prezzo' },
@@ -76,9 +124,9 @@ function immagine(...fonti) {
   return i;
 }
 function carta(g) {
-  return el('article', { class: 'carta', 'data-carta': g.id },
+  return el('article', { class: 'carta' + (miei.has(g.id) ? ' posseduta' : ''), 'data-carta': g.id },
     el('div', { class: 'sopra' }, el('button', { class: 'copertina', onclick: () => apri(g), 'aria-label': 'Apri ' + g.nome }, el('span', { class: 'titolo-finto' }, g.nome), immagine(g.copertina, g.banner)),
-    tastoLista(g, 'piu')), el('h3', {}, g.nome), cartellino(g, g.migliore));
+    segnoMio(g.id), tastoLista(g, 'piu')), el('h3', {}, g.nome), cartellino(g, g.migliore));
 }
 // Prima compaiono i prezzi di Steam, poi quelli migliori trovati negli altri negozi.
 async function migliora(giochi, mio) {
@@ -128,7 +176,7 @@ function apri(g) {
     el('button', { class: 'chiudi', 'aria-label': 'Chiudi', onclick: () => d.close() }, '×'),
     el('div', { class: 'banner' }, immagine(g.banner)),
     el('div', { class: 'dentro' },
-      el('h2', { id: 'scheda-nome' }, g.nome), el('p', { class: 'nota' }, info.join(' · ')), el('p', {}, g.descrizione), offerte,
+      el('h2', { id: 'scheda-nome' }, g.nome), segnoMio(g.id), el('p', { class: 'nota' }, info.join(' · ')), el('p', {}, g.descrizione), offerte,
       el('div', { class: 'azioni' }, tastoLista(g, 'primo'), el('button', { onclick: () => apriAI([g]) }, 'Cerca buoni con l’AI'))));
   if (!d.open) d.showModal();
   d.scrollTop = 0;
@@ -172,7 +220,7 @@ async function disegnaLista() {
   const posti = giochi.map(g => {
     const offerta = el('div', { class: 'offerta' }, el('span', { class: 'attesa' }, 'Confronto i negozi…'));
     return { g, offerta, riga: el('article', { class: 'riga' }, el('button', { class: 'mini', 'aria-label': 'Apri ' + g.nome, onclick: () => apri(g) }, immagine(g.banner)),
-      el('h3', {}, g.nome), offerta, el('button', { class: 'togli', 'aria-label': 'Togli dalla lista: ' + g.nome, onclick: () => cambia(g) }, '×')) };
+      el('h3', {}, g.nome, ' ', segnoMio(g.id)), offerta, el('button', { class: 'togli', 'aria-label': 'Togli dalla lista: ' + g.nome, onclick: () => cambia(g) }, '×')) };
   });
   righe.replaceChildren(...posti.map(p => p.riga));
   const scelte = new Map(); let fatti = 0, falliti = 0;
@@ -227,12 +275,12 @@ async function caricaGratis() {
 // ---------- comandi ----------
 function vista(nome) {
   for (const s of ['catalogo', 'gratis', 'lista']) $('#' + s).hidden = s !== nome;
-  for (const b of document.querySelectorAll('nav button')) b.dataset.vista === nome ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  for (const b of document.querySelectorAll('nav [data-vista]')) b.dataset.vista === nome ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
   scrollTo(0, 0);
   if (nome === 'gratis') caricaGratis();
   if (nome === 'lista') disegnaLista();
 }
-for (const b of document.querySelectorAll('nav button')) b.onclick = () => vista(b.dataset.vista);
+for (const b of document.querySelectorAll('nav [data-vista]')) b.onclick = () => vista(b.dataset.vista);
 let attesa;
 const cerca = () => { clearTimeout(attesa); if ($('#catalogo').hidden) vista('catalogo'); carica(true); };
 $('#q').addEventListener('input', () => { clearTimeout(attesa); attesa = setTimeout(cerca, 450); });

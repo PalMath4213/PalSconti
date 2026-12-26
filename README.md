@@ -13,6 +13,8 @@ The app is in Italian, with prices for Italy.
 - **Your list**: pick the games you want and see the best price for each.
 - **Free on Epic Games**: the current giveaways and the next ones.
 - **Look for coupons with AI**: opens Google AI inside the app with the question already written.
+- **Steam account, if you want**: sign in on Steam's own page and the games you already have are marked, or hidden.
+- **Steam deals open in the Steam app** when it is installed.
 - **Stores open inside the app**, and one button moves the page to your browser.
 
 ## Download
@@ -48,7 +50,8 @@ chmod +x PalSconti.AppImage
 
 ## Your data
 
-There is no PalSconti account. Your list and the sign-ins you make in the stores stay on your computer.
+There is no PalSconti account. Your list, the sign-ins you make in the stores and the list of your
+Steam games stay on your computer. PalSconti never sees your Steam password.
 
 ## Run from source
 

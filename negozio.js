@@ -15,6 +15,7 @@ export function preparaNegozi(finestra, casa) {
   spazio.setPermissionRequestHandler((_, permesso, rispondi) => rispondi(permessi.has(permesso)));
   spazio.setPermissionCheckHandler((_, permesso) => permessi.has(permesso));
 
+  const ascolto = {}; // un solo ascoltatore per evento: basta a steam.js
   let barra, sito, errore = '', intero = false;
 
   const disponi = () => {
@@ -36,6 +37,7 @@ export function preparaNegozi(finestra, casa) {
     sito = barra = undefined; intero = false; errore = '';
     for (const v of viste) { finestra.contentView.removeChildView(v); v.webContents.close(); }
     finestra.webContents.focus();
+    ascolto.chiudi?.();
   }
 
   function regole(w, apriQui) {
@@ -67,6 +69,7 @@ export function preparaNegozi(finestra, casa) {
       for (const evento of ['did-navigate', 'did-navigate-in-page', 'did-start-loading', 'did-stop-loading']) w.on(evento, stato);
       w.on('did-start-navigation', d => { if (d.isMainFrame && !d.isSameDocument) { errore = ''; stato(); } });
       w.on('did-navigate', (_, url, codice) => {
+        if (web(url)) ascolto.naviga?.(url);
         if (codice === 403) { errore = `Se ${host(url)} resta bloccato, premi "Apri nel browser".`; stato(); }
       });
       w.on('did-fail-load', (_, codice, testo, indirizzo, principale) => {
@@ -95,5 +98,5 @@ export function preparaNegozi(finestra, casa) {
     if (cosa === 'browser' && web(w.getURL())) shell.openExternal(w.getURL());
     if (cosa === 'chiudi') chiudi();
   });
-  return apri;
+  return { apri, chiudi, spazio, quando: (evento, f) => { ascolto[evento] = f; } };
 }
